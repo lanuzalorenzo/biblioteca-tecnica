@@ -5,3 +5,5 @@ dist.viejo/
 __pycache__/
 *.pyc
 .venv/
+# Capa de identidad descargada desde core con scripts/identidad.sh.
+_identidad/

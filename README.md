@@ -44,15 +44,15 @@ python3 scripts/visor.py serve --vigilar --abrir
 | `scripts/verificar.py` | Verificación de módulos, búsqueda, enlaces y `dist/` |
 | `sitio/estilo.css` | Distribución del visor: marco fluido, lateral y TOC sticky, contenido |
 | `sitio/app.js` | Progreso, búsqueda, filtros y navegación |
-| `_identidad/` | Paquete de identidad consumido: CSS, cabecera y pie (`shell.py` y `plantilla.tpl`), guion del menú y tile; no se retoca |
+| `identidad.version` | Versión `X.Y.Z` del paquete de identidad de `core` que se descarga |
 | `sitio/iconos/` | Iconos de categorías y módulos |
 | `dist/` | Salida generada; ignorada por Git |
 
-`dist/index.html` es la portada del contenido. Cada módulo vive en `dist/<modulo>/` y comparte el lateral, la búsqueda, los filtros y los recursos de `dist/_sitio/`. La cabecera, el pie y el esqueleto de cada página salen de `_identidad/plantilla.tpl` con `shell.py`; el visor añade el cuerpo y los metadatos, y toma `estilo.css`, `app.js` y los iconos de `sitio/`.
+`dist/index.html` es la portada del contenido. Cada módulo vive en `dist/<modulo>/` y comparte el lateral, la búsqueda, los filtros y los recursos de `dist/_sitio/`. La cabecera y el pie se toman de la capa de identidad de [`core`](https://github.com/lanuzalorenzo/core/tree/main/identidad), descargada en `_identidad/` con la versión de `identidad.version`; `sitio/plantilla.html` solo aporta el layout (lateral, documento e índice), y el visor añade `estilo.css` y `app.js` desde `dist/_sitio/`.
 
 ## Publicación
 
-El sitio se publica con GitHub Pages desde el workflow `.github/workflows/sitio.yml`: el build se ejecuta en CI y se sube el artefacto de `dist/`. Es estático y no tiene autenticación ni contenido privado. GitHub Pages fija las cabeceras HTTP de respuesta, incluida `Server`; por eso no se presenta el ocultado de cabeceras como un control propio.
+El sitio se publica con GitHub Pages desde el workflow `.github/workflows/sitio.yml`, que llama al workflow reutilizable de `core`: descarga la capa de identidad, ejecuta el build en CI y sube el artefacto de `dist/` cuando el repositorio es público. Es estático y no tiene autenticación ni contenido privado. GitHub Pages fija las cabeceras HTTP de respuesta, incluida `Server`; por eso no se presenta el ocultado de cabeceras como un control propio.
 
 ## Verificación
 
@@ -60,7 +60,7 @@ El sitio se publica con GitHub Pages desde el workflow `.github/workflows/sitio.
 python3 scripts/verificar.py
 ```
 
-Comprueba que no bajen de 34 módulos y 227 apuntes —hoy 12/58 de la base, 6/62 de Seguridad, 12/12 de Azure, 1/9 de Git, 1/12 de Angular, 1/41 de ASP.NET, 1/5 de .NET MAUI, 1/14 de contenedores y 1/14 de testing—, que la búsqueda encuentra un apunte, que `dist/` se regenera igual, que los enlaces internos resuelven y que `dist/` no se versiona. El CI añade Gitleaks sobre el historial completo y la comprobación de enlaces relativos del repositorio y del HTML generado.
+Comprueba que no bajen de 34 módulos y 227 apuntes —hoy 12/58 de la base, 6/62 de Seguridad, 12/12 de Azure, 1/9 de Git, 1/12 de Angular, 1/41 de ASP.NET, 1/5 de .NET MAUI, 1/14 de contenedores y 1/14 de testing—, que la búsqueda encuentra un apunte, que `dist/` se regenera igual, que los enlaces internos resuelven y que `dist/` no se versiona. El CI añade Gitleaks sobre el historial completo y la comprobación de enlaces relativos del repositorio y del HTML generado. Antes de construir, `bash scripts/identidad.sh` descarga `_identidad/` y comprueba sus huellas; en CI lo hace la acción compartida.
 
 ## Línea base
 
