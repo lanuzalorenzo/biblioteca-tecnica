@@ -2,7 +2,7 @@
 
 Abrir un restaurante no empieza cuando se enciende el cartel de la puerta. Antes hay que comprobar que la cámara frigorífica mantiene la temperatura, que el almacén está separado de la zona de cocina, que cada persona sabe qué le corresponde y que existe un plan para cuando algo se estropea. El día de la apertura no se estrena la cocina: se confirma que lo que ya funcionaba en pruebas sigue funcionando con clientes dentro.
 
-Publicar software se parece a eso. El código que arranca en mi portátil no demuestra nada sobre el servicio que atenderá a otras personas: cambian los permisos, las dependencias, la red y los datos. Este módulo reúne lo que necesito para leer, ejecutar y probar una aplicación antes de exponerla, y para entender qué protege el lenguaje y qué debe proteger el entorno.
+Publicar software se parece a eso. El código que arranca en mi portátil no demuestra nada sobre el servicio que atenderá a otras personas: cambian los permisos, las dependencias, la red y los datos. Este módulo reúne lo que necesito para leer, ejecutar y probar una aplicación antes de exponerla, para ordenar el ciclo de vida seguro y para reconocer los fallos web que más se repiten.
 
 ## Contenido
 
@@ -13,6 +13,10 @@ Publicar software se parece a eso. El código que arranca en mi portátil no dem
 | [Java y ejecución real](java-y-ejecucion-real.md) | Bytecode, JVM, memoria, proceso y secretos en artefactos compilados |
 | [Pruebas de software](pruebas-de-software.md) | Casos, cobertura, mutación y conversión de un hallazgo en prueba de regresión |
 | [Seguridad en lenguajes y entornos de ejecución (sandboxes)](sandboxes-y-aislamiento.md) | Memoria, tipos, `eval()` y aislamiento con contenedores |
+| [Fuentes abiertas y listas de riesgos](fuentes-abiertas-y-listas-de-riesgos.md) | De la amenaza al riesgo, OWASP Top 10, CWE y orden de corrección |
+| [Niveles de verificación de OWASP ASVS](niveles-de-verificacion-asvs.md) | Requisitos por nivel, matriz de verificación y paso a la prueba |
+| [Autenticación, sesiones y control de acceso](autenticacion-sesiones-y-control-de-acceso.md) | Factores, cookies, CSRF y autorización por función y por dato |
+| [Validación de entradas e inyección](validacion-de-entradas-e-inyeccion.md) | Lista blanca, consultas parametrizadas, rutas y XSS |
 
 ## Límites
 
@@ -26,6 +30,6 @@ Este módulo describe prácticas defensivas y de revisión. Nada de lo que apare
 
 ## Cómo se leen
 
-El recorrido va de dentro hacia fuera. Las dos primeras notas explican cómo se escribe y se ejecuta el software y cómo se lee un script; la tercera baja al artefacto compilado y al proceso que ve el sistema operativo; la cuarta convierte una revisión en pruebas repetibles; la quinta separa lo que garantiza el lenguaje de lo que solo puede garantizar el aislamiento.
+El recorrido va de dentro hacia fuera. Las dos primeras notas explican cómo se escribe y se ejecuta el software y cómo se lee un script; la tercera baja al artefacto compilado y al proceso que ve el sistema operativo; la cuarta convierte una revisión en pruebas repetibles; la quinta separa lo que garantiza el lenguaje de lo que solo puede garantizar el aislamiento. Las cuatro siguientes pasan del proceso al código: las listas de riesgos y el ASVS convierten una revisión en requisitos y pruebas; las dos últimas bajan a la autenticación, la sesión y la inyección, donde se concentran los fallos que más veces aparecen.
 
 Cada nota se sostiene por separado, pero el orden ayuda: sin entender qué se ejecuta cuesta interpretar una prueba, y sin pruebas la corrección de un fallo queda en una promesa. Los enlaces internos llevan a la nota que amplía el tema, no a material externo.

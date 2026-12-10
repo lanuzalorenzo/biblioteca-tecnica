@@ -4,7 +4,7 @@
 
 Una prueba de intrusión es un simulacro: se provoca un fuego controlado para comprobar cómo responde el edificio. La técnica ofensiva es real y el resultado importa, pero el ejercicio solo tiene sentido si hay permiso, un perímetro definido y alguien que corrija lo que se descubra. Sin esas tres piezas, el mismo trabajo deja de ser una auditoría y pasa a ser un delito.
 
-Estas notas explican cómo se organiza una evaluación ofensiva profesional: qué distingue una prueba legítima, cómo se acuerda el alcance, qué fases tiene una intrusión, cómo se mide y se documenta un hallazgo, qué herramientas existen y dónde están los límites del auditor.
+Estas notas explican cómo se organiza una evaluación ofensiva profesional: qué distingue una prueba legítima, cómo se acuerda el alcance, qué fases tiene una intrusión, cómo se mide y se documenta un hallazgo, qué herramientas existen y dónde están los límites del auditor. El bloque inalámbrico añade cómo se detecta y se captura una red, qué modos admite una tarjeta y cómo se elige una configuración Wi-Fi defendible.
 
 ## Contenido
 
@@ -21,6 +21,9 @@ Estas notas explican cómo se organiza una evaluación ofensiva profesional: qu�
 | [Capas de internet](capas-de-internet.md) | ClearNet, Deep Web, darknets, Tor y límites legales |
 | [Comunicación inalámbrica](comunicacion-inalambrica.md) | Medio compartido, bandas, tramas 802.11 y secuencia de asociación |
 | [Protocolos de seguridad Wi-Fi](protocolos-de-seguridad-wifi.md) | WEP, TKIP, handshake de WPA2, PMKID y ataques conocidos |
+| [Detección de redes y captura de tráfico](deteccion-de-redes-y-captura.md) | Beacons, escaneo pasivo y activo, modo monitor, filtros e inventario |
+| [Modos de la tarjeta inalámbrica](modos-de-la-tarjeta-inalambrica.md) | Cliente, punto de acceso, ad-hoc, monitor y límites del laboratorio |
+| [WPA3 y autenticación empresarial](wpa3-y-autenticacion-empresarial.md) | SAE, OWE, 802.1X, ataques que no rompen el cifrado y criterio de elección |
 
 ## Límites de autorización y alcance
 
@@ -35,4 +38,4 @@ Este módulo describe técnicas ofensivas con fines formativos. Nada de lo que a
 
 ## Cómo se leen
 
-Las notas van de lo general a lo concreto: primero el marco ético y legal, después el encargo, la ejecución y la entrega. Cada una se apoya en las anteriores y enlaza a las que amplían el tema. Los ejemplos con dominios `.example` y rangos reservados son ficticios; ninguna cifra, captura ni hallazgo de estas páginas procede de un sistema real.
+Las notas van de lo general a lo concreto: primero el marco ético y legal, después el encargo, la ejecución y la entrega, y al final el medio inalámbrico, que va del protocolo a la captura y de la captura al criterio de configuración. Cada una se apoya en las anteriores y enlaza a las que amplían el tema. Los ejemplos con dominios `.example` y rangos reservados son ficticios; ninguna cifra, captura ni hallazgo de estas páginas procede de un sistema real.

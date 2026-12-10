@@ -9,7 +9,7 @@ Biblioteca personal de apuntes de informática: módulos de sistemas, redes, dat
 ## Contenido
 
 - **12 módulos y 58 apuntes** de sistemas, redes, datos, desarrollo, seguridad y empleo.
-- **Seguridad:** 6 módulos y 55 apuntes.
+- **Seguridad:** 6 módulos y 62 apuntes.
 - **Azure:** 12 módulos y 12 notas.
 - **Git:** 1 módulo y 9 notas.
 - **Angular:** 1 módulo y 12 notas.
@@ -18,7 +18,7 @@ Biblioteca personal de apuntes de informática: módulos de sistemas, redes, dat
 - **Testing .NET:** 1 módulo y 14 notas.
 - **.NET MAUI:** 1 módulo y 5 notas.
 
-En total, 36 módulos y 220 apuntes. Cada módulo es una carpeta de `contenido/` con su `README.md` y sus notas.
+En total, 36 módulos y 227 apuntes. Cada módulo es una carpeta de `contenido/` con su `README.md` y sus notas.
 
 Solo entra material propio y publicable. Quedan fuera los enunciados y las prácticas de los cursos, el seguimiento de entregas y los datos de acceso a las plataformas del centro. No se reproduce material de terceros: ni portadas, ni logotipos, ni avisos legales, ni datos del profesorado.
 
@@ -42,14 +42,13 @@ python3 scripts/visor.py serve --vigilar --abrir
 | `config/fuentes.toml` | Fuente única, presentación y categorías |
 | `scripts/visor.py` | Build, servidor, vigilancia y composición del contenido |
 | `scripts/verificar.py` | Verificación de módulos, búsqueda, enlaces y `dist/` |
-| `sitio/plantilla.html` | Esqueleto de cada página; marcadores `{{...}}` |
 | `sitio/estilo.css` | Distribución del visor: marco fluido, lateral y TOC sticky, contenido |
 | `sitio/app.js` | Progreso, búsqueda, filtros y navegación |
 | `_identidad/` | Paquete de identidad consumido: CSS, cabecera y pie (`shell.py` y `plantilla.tpl`), guion del menú y tile; no se retoca |
 | `sitio/iconos/` | Iconos de categorías y módulos |
 | `dist/` | Salida generada; ignorada por Git |
 
-`dist/index.html` es la portada del contenido. Cada módulo vive en `dist/<modulo>/` y comparte el lateral, la búsqueda, los filtros y los recursos de `dist/_sitio/`. La cabecera y el pie se toman de `_identidad/plantilla.tpl` con `shell.py`; `sitio/plantilla.html` solo aporta el layout (lateral, documento e índice), y el visor añade `estilo.css` y `app.js` desde `dist/_sitio/`.
+`dist/index.html` es la portada del contenido. Cada módulo vive en `dist/<modulo>/` y comparte el lateral, la búsqueda, los filtros y los recursos de `dist/_sitio/`. La cabecera, el pie y el esqueleto de cada página salen de `_identidad/plantilla.tpl` con `shell.py`; el visor añade el cuerpo y los metadatos, y toma `estilo.css`, `app.js` y los iconos de `sitio/`.
 
 ## Publicación
 
@@ -61,7 +60,7 @@ El sitio se publica con GitHub Pages desde el workflow `.github/workflows/sitio.
 python3 scripts/verificar.py
 ```
 
-Comprueba que no bajen de 34 módulos y 208 apuntes —hoy 12/58 de la base, 6/55 de Seguridad, 12/12 de Azure, 1/9 de Git, 1/12 de Angular, 1/41 de ASP.NET, 1/5 de .NET MAUI, 1/14 de contenedores y 1/14 de testing—, que la búsqueda encuentra un apunte, que `dist/` se regenera igual, que los enlaces internos resuelven y que `dist/` no se versiona. El CI añade Gitleaks sobre el historial completo y la comprobación de enlaces relativos del repositorio y del HTML generado.
+Comprueba que no bajen de 34 módulos y 227 apuntes —hoy 12/58 de la base, 6/62 de Seguridad, 12/12 de Azure, 1/9 de Git, 1/12 de Angular, 1/41 de ASP.NET, 1/5 de .NET MAUI, 1/14 de contenedores y 1/14 de testing—, que la búsqueda encuentra un apunte, que `dist/` se regenera igual, que los enlaces internos resuelven y que `dist/` no se versiona. El CI añade Gitleaks sobre el historial completo y la comprobación de enlaces relativos del repositorio y del HTML generado.
 
 ## Línea base
 
