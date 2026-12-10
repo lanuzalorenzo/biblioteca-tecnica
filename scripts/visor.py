@@ -43,6 +43,22 @@ FUENTE = SITIO / "sitio"
 sys.path.insert(0, str(SITIO / "_identidad"))
 from shell import Sitio  # noqa: E402
 
+# La nav es de esta web; el paquete solo la compone. Los destinos son los
+# mismos en todas las webs y `actual` marca la sección, también con enlaces
+# absolutos.
+NAV = [
+    {"grupo": "Proyectos, laboratorios y biblioteca"},
+    ("https://lanuzalorenzo.github.io/portfolio.html", "Portfolio de seguridad"),
+    ("https://lanuzalorenzo.github.io/comicteca.html", "Comicteca"),
+    ("https://lanuzalorenzo.github.io/api.html", "EcommerceApi"),
+    ("https://lanuzalorenzo.github.io/eventos.html", "eventos-api"),
+    ("https://lanuzalorenzo.github.io/ia.html", "IA aplicada"),
+    ("https://lanuzalorenzo.github.io/biblioteca-tecnica/", "Biblioteca"),
+    {"grupo": "Contacto"},
+    ("https://lanuzalorenzo.github.io/#contacto", "Contacto"),
+]
+SECCION = "https://lanuzalorenzo.github.io/biblioteca-tecnica/"
+
 AUTOR = "Lorenzo Lanuza"
 TITULO_SITIO = f"Biblioteca técnica — {AUTOR}"
 DESCRIPCION_SITIO = (
@@ -1276,7 +1292,6 @@ def cuerpo_pagina(
 
 def scripts_pagina(raiz: str, version: str) -> str:
     return (
-        f'    <script src="{raiz}/_identidad/menu.js?v={version}"></script>\n'
         f'    <script src="{raiz}/_sitio/datos.js?v={version}"></script>\n'
         f'    <script src="{raiz}/_sitio/app.js?v={version}"></script>'
     )
@@ -1288,6 +1303,7 @@ def sitio_pagina(raiz: str, version: str) -> Sitio:
         raiz=raiz,
         estilos=["_identidad/identidad.css", "_sitio/estilo.css"],
         version=version,
+        nota="© 2026 Lorenzo Lanuza",
     )
 
 
@@ -1869,7 +1885,9 @@ def construir_fuente(
         return sitio_pagina(raiz, version).pagina(
             titulo=html.escape(titulo_html),
             descripcion=html.escape(DESCRIPCION_SITIO),
-            actual="biblioteca",
+            actual=SECCION,
+            nav=NAV,
+            inicio="/",
             cuerpo=cuerpo_pagina(
                 raiz,
                 lateral,
@@ -1886,7 +1904,6 @@ def construir_fuente(
                 ' type="image/svg+xml">'
             ),
             marca_svg=relativo("_identidad/marca-tile.svg", pagina),
-            menu_js="",
             scripts=scripts_pagina(raiz, version),
         )
 
@@ -2008,14 +2025,15 @@ def pintar_global(version: str, lateral: str, contenido: str) -> str:
     return sitio_pagina(".", version).pagina(
         titulo=TITULO_SITIO,
         descripcion=html.escape(DESCRIPCION_SITIO),
-        actual="biblioteca",
+        actual=SECCION,
+        nav=NAV,
+        inicio="/",
         cuerpo=cuerpo_pagina(".", lateral, "", contenido, "", ""),
         atributos_cuerpo=' class="pagina-portada" data-raiz="." data-pagina="index.html"',
         antes_cabecera='    <div class="barra-lectura" aria-hidden="true"><span></span></div>',
         arriba="#contenido",
         head_extra='<link rel="icon" href="_identidad/marca-tile.svg" type="image/svg+xml">',
         marca_svg="_identidad/marca-tile.svg",
-        menu_js="",
         scripts=scripts_pagina(".", version),
     )
 

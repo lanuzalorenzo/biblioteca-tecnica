@@ -15,60 +15,18 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  verificar:
-    name: Verificar contenido y enlaces
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout del repositorio
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - name: Escanear secretos con Gitleaks
-        uses: lanuzalorenzo/core/actions/gitleaks@v1.9
-
-      - name: Comprobar la versión del paquete de identidad
-        run: scripts/actualizar-identidad.sh --check
-
-      - name: Construir y verificar el sitio
-        run: python3 scripts/verificar.py
-
-      - name: Comprobar los enlaces del repositorio
-        uses: lanuzalorenzo/core/actions/check-links@v1.9
-        with:
-          root: .
-          skip: sitio,dist
-
-      - name: Comprobar los enlaces del sitio generado
-        uses: lanuzalorenzo/core/actions/check-links@v1.9
-        with:
-          root: dist
-
-      # Se sube el `dist/` que acaba de verificar este job: lo publicado es
-      # exactamente lo comprobado y no se reconstruye en el despliegue.
-      - name: Guardar el artefacto del sitio
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
-
-  publicar:
-    name: Publicar en Pages
-    needs: [ verificar ]
-    # Mientras el repositorio sea privado no se despliega: Pages no está
-    # activado y el job fallaría en cada push. La condición se cumple sola
-    # al cambiar la visibilidad.
-    if: >-
-      github.event_name != 'pull_request' &&
-      github.ref == 'refs/heads/main' &&
-      github.event.repository.private == false
-    runs-on: ubuntu-latest
+  sitio:
+    name: Construir y publicar
+    uses: lanuzalorenzo/core/.github/workflows/sitio-estatico.yml@af1497de393e18b0bc2db0589295c0b977fab328
     permissions:
+      actions: read
+      contents: read
       pages: write
       id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.despliegue.outputs.page_url }}
-    steps:
-      - name: Desplegar en Pages
-        id: despliegue
-        uses: actions/deploy-pages@v5
+    with:
+      build: python3 scripts/verificar.py
+      enlaces-skip: sitio,dist
+      enlaces-sitio: dist
+      # Mientras el repositorio sea privado no se despliega: Pages no está
+      # activado y el job fallaría en cada push. Al ser público, publica.
+      publicar: ${{ github.event.repository.private == false && 'dist' || '' }}

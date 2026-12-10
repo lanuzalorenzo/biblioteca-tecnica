@@ -12,9 +12,51 @@ import unicodedata
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
+PAQUETE = AQUI.parent / "_identidad"
 sys.path.insert(0, str(AQUI))
 
-import visor  # noqa: E402
+def revisar_capa() -> list[str]:
+    """La capa descargada cuadra con su manifiesto: mismo contrato que la acción."""
+    sumas = PAQUETE / "SHA256SUMS"
+    if not sumas.is_file():
+        return ["falta _identidad/SHA256SUMS: ejecuta `bash scripts/identidad.sh`"]
+    fijada = (PAQUETE.parent / "identidad.version").read_text(encoding="utf-8").strip()
+    instalada = (PAQUETE / "VERSION").read_text(encoding="utf-8").strip()
+    if instalada != fijada:
+        return [
+            f"la capa es {instalada} y identidad.version fija {fijada}: "
+            "ejecuta `bash scripts/identidad.sh`"
+        ]
+    errores: list[str] = []
+    for linea in sumas.read_text(encoding="utf-8").splitlines():
+        if not linea.strip():
+            continue
+        partes = linea.split(maxsplit=1)
+        if len(partes) != 2:
+            errores.append(f"línea inválida en SHA256SUMS: {linea!r}")
+            continue
+        esperado, nombre = partes
+        ruta = PAQUETE / nombre.strip()
+        if not ruta.is_file() or hashlib.sha256(ruta.read_bytes()).hexdigest() != esperado:
+            errores.append(
+                f"la capa de identidad no cuadra en {nombre.strip()}: "
+                "ejecuta `bash scripts/identidad.sh`"
+            )
+    return errores
+
+
+fallos_capa = revisar_capa()
+if fallos_capa:
+    raise SystemExit("\n".join(fallos_capa))
+
+try:
+    import visor  # noqa: E402
+except ModuleNotFoundError as error:
+    if error.name == "shell":
+        raise SystemExit(
+            "falta _identidad/: ejecuta `bash scripts/identidad.sh` antes de verificar"
+        ) from None
+    raise
 
 # Glifos del visor que no salen de las tablas: el de reserva y el de la lupa.
 _ICONOS_FIJOS = {"documento", "lupa"}

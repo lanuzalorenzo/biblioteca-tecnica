@@ -18,13 +18,13 @@ config/fuentes.toml     fuente única, presentación y categorías
 scripts/visor.py        build, servidor, vigilancia y composición
 scripts/verificar.py    verificación de módulos, búsqueda, enlaces y dist/
 sitio/                  estilos propios, iconos y guion
-_identidad/             paquete de identidad consumido; no se retoca
+_identidad/             capa de identidad descargada; no se retoca ni se versiona
 dist/                   salida generada; no se versiona
 ```
 
 La fuente es `contenido/`; no hay rutas del equipo ni etiquetas externas.
 
-El esqueleto de página —documento, cabecera, pie y navegación— sale de `_identidad/`; el visor solo aporta el cuerpo, los metadatos, la sección activa (`biblioteca`) y los scripts. `sitio/` no lleva plantilla propia ni enlaces de nav.
+El esqueleto de página —documento, cabecera, pie y navegación— sale de la capa de identidad de [`core`](https://github.com/lanuzalorenzo/core/tree/main/identidad), descargada en `_identidad/` con la versión de `identidad.version`; el visor solo aporta el cuerpo, los metadatos, la nav y los scripts. `sitio/` no lleva plantilla propia ni enlaces de nav.
 
 ## Contenido
 
@@ -42,7 +42,7 @@ El esqueleto de página —documento, cabecera, pie y navegación— sale de `_i
 python3 scripts/visor.py build
 python3 scripts/visor.py serve [--puerto 8001] [--vigilar] [--abrir]
 python3 scripts/verificar.py
-scripts/actualizar-identidad.sh   # solo si hay que subir de versión el paquete
+bash scripts/identidad.sh          # descarga _identidad/ y comprueba sus huellas
 ```
 
 ## Verificación
@@ -50,19 +50,20 @@ scripts/actualizar-identidad.sh   # solo si hay que subir de versión el paquete
 Antes de dar un lote por cerrado:
 
 ```bash
+bash scripts/identidad.sh
 python3 scripts/verificar.py
 ```
 
-`verificar.py` exige un mínimo de 34 módulos y 227 apuntes, que la búsqueda encuentre un apunte, que `dist/` sea reproducible, que los enlaces internos resuelvan y que `dist/` no esté versionado. El mínimo es del total: añadir módulos no obliga a tocar la configuración, y el desglose por grupo no lo comprueba el script. El CI añade Gitleaks sobre el historial completo y `check-links` sobre el repositorio —sin `sitio/`, que no tiene HTML publicado— y sobre `dist/`. Si falla un conteo, no cambies el número: revisa el contenido.
+`identidad.sh` descarga la capa fijada en `identidad.version` y comprueba sus huellas; sin ella no hay `shell.py` para construir. `verificar.py` exige un mínimo de 34 módulos y 227 apuntes, que la búsqueda encuentre un apunte, que `dist/` sea reproducible, que los enlaces internos resuelvan y que `dist/` no esté versionado. El mínimo es del total: añadir módulos no obliga a tocar la configuración, y el desglose por grupo no lo comprueba el script. El CI añade Gitleaks sobre el historial completo y `check-links` sobre el repositorio —sin `sitio/`, que no tiene HTML publicado— y sobre `dist/`. Si falla un conteo, no cambies el número: revisa el contenido.
 
 ## Publicación
 
-- El sitio se sirve con GitHub Pages desde `.github/workflows/sitio.yml`: build en CI y artefacto de `dist/`.
+- El sitio se sirve con GitHub Pages desde `.github/workflows/sitio.yml`, que llama al workflow reutilizable `sitio-estatico.yml` de `core`: build en CI y artefacto de `dist/`.
 - GitHub Pages fija las cabeceras de respuesta, incluida `Server`; no se presenta como control propio.
 - Todo cambio entra por rama y pull request, con `main` protegida y los checks obligatorios.
 - La línea base: permisos mínimos en cada workflow, Gitleaks sobre el historial completo y Dependabot para GitHub Actions, con auto-merge de parche y minor cuando los checks pasen.
 - Un lote de más de un archivo, o que toque reglas, CI, seguridad o publicación, pasa por el revisor de cambios antes de commitear.
-- El CI comprueba que `_identidad/VERSION` es la última etiqueta `identidad-v*` y falla si la copia está atrasada; el trabajo `identidad` abre la PR de actualización cada semana.
+- La versión de la capa se fija en `identidad.version` y sube con un cambio explícito; `_identidad/` no se versiona y sus huellas se comprueban en cada build.
 
 ## Licencia
 
