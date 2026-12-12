@@ -17,7 +17,7 @@ concurrency:
 jobs:
   sitio:
     name: Construir y publicar
-    uses: lanuzalorenzo/core/.github/workflows/sitio-estatico.yml@af1497de393e18b0bc2db0589295c0b977fab328
+    uses: lanuzalorenzo/core/.github/workflows/sitio-estatico.yml@603b2500d3af409a57505703be3621b8342035ea
     permissions:
       actions: read
       contents: read

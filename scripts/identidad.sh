@@ -5,8 +5,8 @@
 #
 #   bash scripts/identidad.sh
 #
-# Sale 0 si la descarga y las huellas cuadran; 1 si la etiqueta no existe o
-# algún archivo no coincide.
+# Sale 0 si la etiqueta fijada es la última, la descarga y las huellas cuadran;
+# 1 si la etiqueta va por detrás de la última, no existe o un archivo no coincide.
 
 set -euo pipefail
 
@@ -14,9 +14,12 @@ RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
 VERSION_FILE="$RAIZ/identidad.version"
 # El ejecutor se fija por commit y huella, no por etiqueta: una etiqueta puede
 # moverse y este script se ejecuta en local y en CI. Al cambiar el ejecutor se
-# actualizan estos dos valores; el `uses:` del workflow se fija aparte.
-ACCION_COMMIT="af1497de393e18b0bc2db0589295c0b977fab328"
-ACCION_SHA256="35e11fa5dc1abb07029d61d178278f412644e2f6fa75fbbabadeda2679b824e7"
+# actualizan estos tres valores; el `uses:` del workflow se fija aparte.
+# `ultima.sh` viaja al lado porque identidad.sh lo busca para comparar la
+# etiqueta con la última publicada.
+ACCION_COMMIT="603b2500d3af409a57505703be3621b8342035ea"
+ACCION_SHA256="ca1a8425741e15f8b6e4273d8a6ab5486fe172d8f10b97810fcd18262668ca63"
+ULTIMA_SHA256="8b1cfaf8f7ea11d9e0a841a3b4e12e8de58f3071af82193dd8721e71bcb32e42"
 REPO="lanuzalorenzo/core"
 
 if [ ! -f "$VERSION_FILE" ]; then
@@ -30,15 +33,22 @@ if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
   exit 1
 fi
 
-descarga="$(mktemp)"
-trampa() { rm -f "$descarga"; }
+ejecutor="$(mktemp -d)"
+trampa() { rm -rf "$ejecutor"; }
 trap trampa EXIT
 
-curl -sSfL "https://raw.githubusercontent.com/$REPO/$ACCION_COMMIT/actions/identidad/identidad.sh" \
-  -o "$descarga"
-printf '%s  %s\n' "$ACCION_SHA256" "$descarga" | sha256sum -c - --quiet || {
+for fichero in identidad.sh ultima.sh; do
+  curl -sSfL --retry 3 --connect-timeout 10 --max-time 60 \
+    "https://raw.githubusercontent.com/$REPO/$ACCION_COMMIT/actions/identidad/$fichero" \
+    -o "$ejecutor/$fichero"
+done
+printf '%s  %s\n' "$ACCION_SHA256" "$ejecutor/identidad.sh" | sha256sum -c - --quiet || {
   echo "identidad: el ejecutor descargado no coincide con la huella fijada" >&2
   exit 1
 }
+printf '%s  %s\n' "$ULTIMA_SHA256" "$ejecutor/ultima.sh" | sha256sum -c - --quiet || {
+  echo "identidad: ultima.sh descargado no coincide con la huella fijada" >&2
+  exit 1
+}
 WORKSPACE="$RAIZ" INPUT_VERSION="identidad-v$version" INPUT_DESTINO="_identidad" \
-  INPUT_REPO="$REPO" bash "$descarga"
+  INPUT_REPO="$REPO" bash "$ejecutor/identidad.sh"
