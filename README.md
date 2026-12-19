@@ -10,7 +10,7 @@ Biblioteca personal de apuntes de informática: módulos de sistemas, redes, dat
 
 - **12 módulos y 58 apuntes** de sistemas, redes, datos, desarrollo, seguridad y empleo.
 - **Seguridad:** 6 módulos y 62 apuntes.
-- **Azure:** 13 módulos y 15 notas.
+- **Azure:** 13 módulos y 16 notas.
 - **Git:** 1 módulo y 9 notas.
 - **Angular:** 1 módulo y 12 notas.
 - **ASP.NET Core MVC:** 1 módulo y 41 notas.
@@ -18,7 +18,7 @@ Biblioteca personal de apuntes de informática: módulos de sistemas, redes, dat
 - **Testing .NET:** 1 módulo y 14 notas.
 - **.NET MAUI:** 1 módulo y 5 notas.
 
-En total, 37 módulos y 230 apuntes. Cada módulo es una carpeta de `contenido/` con su `README.md` y sus notas.
+En total, 37 módulos y 231 apuntes. Cada módulo es una carpeta de `contenido/` con su `README.md` y sus notas.
 
 Solo entra material propio y publicable. Quedan fuera los enunciados y las prácticas de los cursos, el seguimiento de entregas y los datos de acceso a las plataformas del centro. No se reproduce material de terceros: ni portadas, ni logotipos, ni avisos legales, ni datos del profesorado.
 
@@ -60,7 +60,7 @@ El sitio se publica con GitHub Pages desde el workflow `.github/workflows/sitio.
 python3 scripts/verificar.py
 ```
 
-Comprueba que no bajen de 34 módulos y 227 apuntes —hoy 12/58 de la base, 6/62 de Seguridad, 13/15 de Azure, 1/9 de Git, 1/12 de Angular, 1/41 de ASP.NET, 1/5 de .NET MAUI, 1/14 de contenedores y 1/14 de testing—, que la búsqueda encuentra un apunte, que `dist/` se regenera igual, que los enlaces internos resuelven y que `dist/` no se versiona. El CI añade Gitleaks sobre el historial completo y la comprobación de enlaces relativos del repositorio y del HTML generado. Antes de construir, `bash scripts/identidad.sh` descarga `_identidad/` y comprueba sus huellas; en CI lo hace la acción compartida.
+Comprueba que no bajen de 34 módulos y 227 apuntes —hoy 12/58 de la base, 6/62 de Seguridad, 13/16 de Azure, 1/9 de Git, 1/12 de Angular, 1/41 de ASP.NET, 1/5 de .NET MAUI, 1/14 de contenedores y 1/14 de testing—, que la búsqueda encuentra un apunte, que `dist/` se regenera igual, que los enlaces internos resuelven y que `dist/` no se versiona. El CI añade Gitleaks sobre el historial completo y la comprobación de enlaces relativos del repositorio y del HTML generado. Antes de construir, `bash scripts/identidad.sh` descarga `_identidad/` y comprueba sus huellas; en CI lo hace la acción compartida.
 
 ## Línea base
 
