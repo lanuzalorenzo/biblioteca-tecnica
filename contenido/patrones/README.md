@@ -15,3 +15,7 @@ Cada uno resuelve un problema distinto y ninguno es gratuito. Un reintento sobre
 ## Lo que se aprende aquí
 
 El módulo explica cuándo usar y cuándo no cada patrón, y muestra tres de ellos con código .NET ejecutado: el reintento con espera exponencial, el interruptor y la idempotencia. El mensaje venenoso y CQRS se explican con su criterio y su límite, sin convertirlos en receta.
+
+## Patrones de diseño en código propio
+
+La nota [Patrones de diseño aplicados](diseno-aplicado.md) lleva la misma idea al código de un flujo de pedidos: Strategy para agrupar reglas de validación, Repository para aislar la idempotencia, Adapter entre Service Bus y el caso de uso y un mapper explícito entre dominio y contrato. Cada patrón indica el problema que resuelve, su prueba y cuándo no usarlo.
