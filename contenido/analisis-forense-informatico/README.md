@@ -47,6 +47,10 @@ El detalle de la captura y del análisis de memoria está en [Volcado y análisi
 | [Metodología, adquisición y cadena de custodia](metodologia-adquisicion-y-custodia.md) | Fases, volatilidad, copia forense, hashes, custodia y herramientas |
 | [Volcado y análisis de memoria RAM](volcado-y-analisis-de-memoria-ram.md) | Captura, integridad y plugins de Volatility 3 por objetivo |
 | [Análisis de logs e informe](analisis-logs-e-informe.md) | Qué aporta la memoria, logs de Windows y Linux, informe y línea de tiempo |
+| [Artefactos forenses en Windows](artefactos-forenses-windows.md) | Ejecución, sistema, actividad del usuario, red y nube, correlación y cautelas |
+| [Herramientas forenses en Windows](herramientas-forenses-windows.md) | Estación aislada, adquisición, registro, memoria, credenciales y extracción de texto |
+| [Estructura y redacción del informe pericial](estructura-y-redaccion-del-informe-pericial.md) | Identificación, cuerpo, anexos, coherencia y comprobación final |
+| [Normativa, honorarios y responsabilidad del perito](normativa-honorarios-y-responsabilidad-pericial.md) | Normas UNE, honorarios, límites de actuación y responsabilidad |
 
 ## Lo que no es análisis forense
 
