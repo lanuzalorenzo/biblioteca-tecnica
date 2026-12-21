@@ -71,4 +71,4 @@ MIT, copyright 2026 Lorenzo Lanuza Arellano. El titular se mantiene igual en `LI
 
 ## Scopes de commit
 
-`visor`, `config`, `content`, `site`, `ci`, `repo`. Formato: `type(scope): imperative summary in English`. Commit y push requieren autorización explícita por lote.
+Formato: `type(scope): imperative summary in English`. Tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`. Scopes: `visor`, `config`, `content`, `site`, `ci`, `deps`, `repo`. Asunto imperativo, conciso y en inglés. El título de la PR y el commit de squash siguen el mismo formato; Dependabot se normaliza a `chore(deps): bump ...`. Commit y push requieren autorización explícita por lote.
