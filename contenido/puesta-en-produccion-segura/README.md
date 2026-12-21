@@ -16,6 +16,7 @@ Publicar software se parece a eso. El código que arranca en mi portátil no dem
 | [Fuentes abiertas y listas de riesgos](fuentes-abiertas-y-listas-de-riesgos.md) | De la amenaza al riesgo, OWASP Top 10, CWE y orden de corrección |
 | [Niveles de verificación de OWASP ASVS](niveles-de-verificacion-asvs.md) | Requisitos por nivel, matriz de verificación y paso a la prueba |
 | [Autenticación, sesiones y control de acceso](autenticacion-sesiones-y-control-de-acceso.md) | Factores, cookies, CSRF y autorización por función y por dato |
+| [Contraseñas y ataques automatizados](contrasenas-y-ataques-automatizados.md) | Derivación de claves, política, límites, recuperación y anti-bot |
 | [Validación de entradas e inyección](validacion-de-entradas-e-inyeccion.md) | Lista blanca, consultas parametrizadas, rutas y XSS |
 
 ## Límites
@@ -30,6 +31,6 @@ Este módulo describe prácticas defensivas y de revisión. Nada de lo que apare
 
 ## Cómo se leen
 
-El recorrido va de dentro hacia fuera. Las dos primeras notas explican cómo se escribe y se ejecuta el software y cómo se lee un script; la tercera baja al artefacto compilado y al proceso que ve el sistema operativo; la cuarta convierte una revisión en pruebas repetibles; la quinta separa lo que garantiza el lenguaje de lo que solo puede garantizar el aislamiento. Las cuatro siguientes pasan del proceso al código: las listas de riesgos y el ASVS convierten una revisión en requisitos y pruebas; las dos últimas bajan a la autenticación, la sesión y la inyección, donde se concentran los fallos que más veces aparecen.
+El recorrido va de dentro hacia fuera. Las dos primeras notas explican cómo se escribe y se ejecuta el software y cómo se lee un script; la tercera baja al artefacto compilado y al proceso que ve el sistema operativo; la cuarta convierte una revisión en pruebas repetibles; la quinta separa lo que garantiza el lenguaje de lo que solo puede garantizar el aislamiento. Las cinco siguientes pasan del proceso al código: las listas de riesgos y el ASVS convierten una revisión en requisitos y pruebas; las tres últimas bajan a la autenticación y la sesión, al almacenamiento y ataque de contraseñas, y a la inyección, donde se concentran los fallos que más veces aparecen.
 
 Cada nota se sostiene por separado, pero el orden ayuda: sin entender qué se ejecuta cuesta interpretar una prueba, y sin pruebas la corrección de un fallo queda en una promesa. Los enlaces internos llevan a la nota que amplía el tema, no a material externo.

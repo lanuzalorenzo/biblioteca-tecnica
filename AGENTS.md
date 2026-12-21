@@ -54,7 +54,7 @@ bash scripts/identidad.sh
 python3 scripts/verificar.py
 ```
 
-`identidad.sh` descarga la capa fijada en `identidad.version` y comprueba sus huellas; sin ella no hay `shell.py` para construir. `verificar.py` exige un mínimo de 34 módulos y 227 apuntes, que la búsqueda encuentre un apunte, que `dist/` sea reproducible, que los enlaces internos resuelvan y que `dist/` no esté versionado. El mínimo es del total: añadir módulos no obliga a tocar la configuración, y el desglose por grupo no lo comprueba el script. El CI añade Gitleaks sobre el historial completo y `check-links` sobre el repositorio —sin `sitio/`, que no tiene HTML publicado— y sobre `dist/`. Si falla un conteo, no cambies el número: revisa el contenido.
+`identidad.sh` descarga la capa fijada en `identidad.version` y comprueba sus huellas; sin ella no hay `shell.py` para construir. `verificar.py` exige un mínimo de 34 módulos y 238 apuntes, que la búsqueda encuentre un apunte, que `dist/` sea reproducible, que los enlaces internos resuelvan y que `dist/` no esté versionado. El mínimo es del total: añadir módulos no obliga a tocar la configuración, y el desglose por grupo no lo comprueba el script. El CI añade Gitleaks sobre el historial completo y `check-links` sobre el repositorio —sin `sitio/`, que no tiene HTML publicado— y sobre `dist/`. Si falla un conteo, no cambies el número: revisa el contenido.
 
 ## Publicación
 

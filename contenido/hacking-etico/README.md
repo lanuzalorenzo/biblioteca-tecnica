@@ -24,6 +24,8 @@ Estas notas explican cómo se organiza una evaluación ofensiva profesional: qu�
 | [Detección de redes y captura de tráfico](deteccion-de-redes-y-captura.md) | Beacons, escaneo pasivo y activo, modo monitor, filtros e inventario |
 | [Modos de la tarjeta inalámbrica](modos-de-la-tarjeta-inalambrica.md) | Cliente, punto de acceso, ad-hoc, monitor y límites del laboratorio |
 | [WPA3 y autenticación empresarial](wpa3-y-autenticacion-empresarial.md) | SAE, OWE, 802.1X, ataques que no rompen el cifrado y criterio de elección |
+| [Acceso a redes inalámbricas vulnerables](acceso-a-redes-inalambricas-vulnerables.md) | WEP, WPA2-Personal, WPS, demostración de acceso y defensa |
+| [Equipo rojo y azul, bastionado e informes](equipo-rojo-azul-bastionado-e-informes.md) | Detección por ataque, bastionado inalámbrico, informe y severidad |
 
 ## Límites de autorización y alcance
 
@@ -38,4 +40,4 @@ Este módulo describe técnicas ofensivas con fines formativos. Nada de lo que a
 
 ## Cómo se leen
 
-Las notas van de lo general a lo concreto: primero el marco ético y legal, después el encargo, la ejecución y la entrega, y al final el medio inalámbrico, que va del protocolo a la captura y de la captura al criterio de configuración. Cada una se apoya en las anteriores y enlaza a las que amplían el tema. Los ejemplos con dominios `.example` y rangos reservados son ficticios; ninguna cifra, captura ni hallazgo de estas páginas procede de un sistema real.
+Las notas van de lo general a lo concreto: primero el marco ético y legal, después el encargo, la ejecución y la entrega, y al final el medio inalámbrico, que va del protocolo a la captura, de la captura al acceso y del acceso al bastionado y al informe. Cada una se apoya en las anteriores y enlaza a las que amplían el tema. Los ejemplos con dominios `.example` y rangos reservados son ficticios; ninguna cifra, captura ni hallazgo de estas páginas procede de un sistema real.
