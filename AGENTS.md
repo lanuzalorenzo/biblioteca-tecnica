@@ -58,6 +58,7 @@ python3 scripts/verificar.py
 
 ## Publicación
 
+- **Sin rutas locales ni repos privados:** no se añaden rutas locales del equipo (prefijos de directorio personal o `~`) ni menciones o enlaces a repositorios privados en archivos nuevos, modificados o commits nuevos; en documentos, scripts y evidencias se usan rutas relativas al clon o variables. El historial completo se revisa antes de abrir o publicar un cambio y la exposición histórica se documenta sin reescribir para ocultar errores.
 - El sitio se sirve con GitHub Pages desde `.github/workflows/sitio.yml`, que llama al workflow reutilizable `sitio-estatico.yml` de `core`: build en CI y artefacto de `dist/`.
 - GitHub Pages fija las cabeceras de respuesta, incluida `Server`; no se presenta como control propio.
 - Todo cambio entra por rama y pull request, con `main` protegida y los checks obligatorios.
