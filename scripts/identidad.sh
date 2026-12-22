@@ -17,7 +17,7 @@ VERSION_FILE="$RAIZ/identidad.version"
 # actualizan estos tres valores; el `uses:` del workflow se fija aparte.
 # `ultima.sh` viaja al lado porque identidad.sh lo busca para comparar la
 # etiqueta con la última publicada.
-ACCION_COMMIT="603b2500d3af409a57505703be3621b8342035ea"
+ACCION_COMMIT="59f44a277efaf48b74f1c509fed05d15b37eb488"
 ACCION_SHA256="ca1a8425741e15f8b6e4273d8a6ab5486fe172d8f10b97810fcd18262668ca63"
 ULTIMA_SHA256="8b1cfaf8f7ea11d9e0a841a3b4e12e8de58f3071af82193dd8721e71bcb32e42"
 REPO="lanuzalorenzo/core"
