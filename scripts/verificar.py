@@ -242,10 +242,13 @@ def main() -> int:
         if not (visor.SALIDA / relativa).exists():
             errores.append(f"falta dist/{relativa}")
 
-    # La construcción es atómica: no deja restos del intercambio.
-    for resto in ("dist.nuevo", "dist.viejo"):
-        if (visor.SITIO / resto).exists():
-            errores.append(f"quedó {resto}/ tras la construcción")
+    # La construcción es atómica: no deja restos del intercambio. El cerrojo
+    # evita confundir los restos transitorios de otro build concurrente (el
+    # servicio con --vigilar) con un residuo de esta construcción.
+    with visor._cerrojo_de_proceso():
+        for resto in ("dist.nuevo", "dist.viejo"):
+            if (visor.SITIO / resto).exists():
+                errores.append(f"quedó {resto}/ tras la construcción")
 
     # El paquete consumido no se retoca: se comprueban sus huellas.
     paquete = visor.SITIO / "_identidad"
