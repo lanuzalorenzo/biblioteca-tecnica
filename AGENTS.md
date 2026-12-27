@@ -26,6 +26,8 @@ La fuente es `contenido/`; no hay rutas del equipo ni etiquetas externas.
 
 El esqueleto de página —documento, cabecera, pie y navegación— sale de la capa de identidad de [`core`](https://github.com/lanuzalorenzo/core/tree/main/identidad), descargada en `_identidad/` con la versión de `identidad.version`; el visor solo aporta el cuerpo, los metadatos, la nav y los scripts. `sitio/` no lleva plantilla propia ni enlaces de nav.
 
+El diseño de interfaz parte de esa identidad de marca: toda pantalla nueva o cambio de layout se especifica por escrito antes de programar y se revisa sobre captura o medición real a 320, 375, 768, 1024 y 1440 px. La lectura del CSS no aprueba un layout; sin medición el cambio queda **Parcial**.
+
 ## Contenido
 
 - Cada módulo vive en `contenido/<modulo>/` con su `README.md` y sus notas. Hoy hay módulos de sistemas, redes, datos, desarrollo, seguridad, empleo y Azure, con Git, Angular, ASP.NET, .NET MAUI, contenedores y testing; las prácticas y el material de curso sin adaptar quedan fuera.
