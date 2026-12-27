@@ -64,8 +64,8 @@ python3 scripts/verificar.py
 - El sitio se sirve con GitHub Pages desde `.github/workflows/sitio.yml`, que llama al workflow reutilizable `sitio-estatico.yml` de `core`: build en CI y artefacto de `dist/`.
 - GitHub Pages fija las cabeceras de respuesta, incluida `Server`; no se presenta como control propio.
 - Todo cambio entra por rama y pull request, con `main` protegida y los checks obligatorios.
-- La línea base: permisos mínimos en cada workflow, Gitleaks sobre el historial completo y Dependabot para GitHub Actions, con auto-merge de parche y minor cuando los checks pasen.
-- Un lote de más de un archivo, o que toque reglas, CI, seguridad o publicación, pasa por el revisor de cambios antes de commitear.
+- La línea base: permisos mínimos en cada workflow, Gitleaks sobre el historial completo, Dependabot para GitHub Actions con auto-merge de parche y minor cuando los checks pasen, y política de eventos para `pull_request_target` si un workflow lo usa.
+- Antes de commitear, un lote de más de un archivo o que toque reglas, CI, seguridad o publicación pasa por revisión independiente.
 - La versión de la capa se fija en `identidad.version` y sube con un cambio explícito; `_identidad/` no se versiona y sus huellas se comprueban en cada build.
 
 ## Licencia
@@ -74,4 +74,4 @@ MIT, copyright 2026 Lorenzo Lanuza Arellano. El titular se mantiene igual en `LI
 
 ## Scopes de commit
 
-Formato: `type(scope): imperative summary in English`. Tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`. Scopes: `visor`, `config`, `content`, `site`, `ci`, `deps`, `repo`. Asunto imperativo, conciso y en inglés. El título de la PR y el commit de squash siguen el mismo formato; Dependabot se normaliza a `chore(deps): bump ...`. Commit y push requieren autorización explícita por lote.
+Formato: `type(scope): imperative summary in English`. Tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`. Scopes: `visor`, `config`, `content`, `site`, `ci`, `deps`, `repo`. Asunto imperativo, conciso y en inglés. El título de la PR y el commit de squash siguen el mismo formato; Dependabot se normaliza a `chore(deps): bump ...`.
