@@ -20,7 +20,7 @@ Toda prueba sigue tres pasos, conocidos como AAA:
 
 ## Las herramientas
 
-- **xUnit** ejecuta las pruebas y ofrece las aserciones básicas. Los atributos `[Fact]` y `[Theory]` distinguen una prueba suelta de una que se repite con varios juegos de datos.
+- **xUnit** ejecuta las pruebas y ofrece las aserciones básicas. Los atributos `[Fact]` y `[Theory]` distinguen una prueba suelta de una que se repite con varios conjuntos de datos.
 - **Moq** genera implementaciones falsas de interfaces y clases para inyectarlas en el código bajo prueba.
 - **Fluent Assertions** sustituye las aserciones clásicas por una sintaxis encadenada que se lee casi como una frase.
 - La **cobertura** mide qué parte del código ejecutan las pruebas, y la **integración continua** las lanza en cada cambio para que el aviso llegue antes de que el fallo se publique.
