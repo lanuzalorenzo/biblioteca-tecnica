@@ -745,11 +745,11 @@ def sin_comentarios(texto: str) -> str:
     return "\n".join(salida)
 
 ALERTAS = {
-    "NOTE": ("nota", "Nota"),
-    "TIP": ("nota", "Consejo"),
-    "IMPORTANT": ("importante", "Importante"),
-    "WARNING": ("aviso", "Aviso"),
-    "CAUTION": ("aviso", "Cuidado"),
+    "NOTE": ("ui-notice ui-notice-info", "Nota"),
+    "TIP": ("ui-notice ui-notice-info", "Consejo"),
+    "IMPORTANT": ("ui-notice ui-notice-info", "Importante"),
+    "WARNING": ("ui-notice ui-notice-warn", "Aviso"),
+    "CAUTION": ("ui-notice ui-notice-warn", "Cuidado"),
 }
 
 
@@ -886,10 +886,10 @@ class Markdown:
             cuerpo.append(re.sub(r"^>\s?", "", lineas[i]))
             i += 1
         aviso = ""
-        clase = "cita"
+        clase = "cita ui-notice ui-notice-neutral"
         if cuerpo and (m := re.fullmatch(r"\[!(\w+)\]\s*(.*)", cuerpo[0].strip())):
             tipo = m.group(1).upper()
-            clase, etiqueta = ALERTAS.get(tipo, ("nota", tipo.title()))
+            clase, etiqueta = ALERTAS.get(tipo, ("ui-notice ui-notice-info", tipo.title()))
             aviso = f'<p class="aviso-titulo">{etiqueta}</p>'
             cuerpo = cuerpo[1:]
             if m.group(2):
@@ -1270,7 +1270,7 @@ def cuerpo_pagina(
 
   <main class="contenido" id="contenido" tabindex="-1">
     <div class="lectura">
-      <button class="abrir-temario" type="button" data-abrir-temario aria-controls="lateral" aria-expanded="false">Temario</button>
+      <button class="abrir-temario button button-quiet" type="button" data-abrir-temario aria-controls="lateral" aria-expanded="false">Temario</button>
       <nav class="migas" aria-label="Ruta">{migas_html}</nav>
       {cabecera_html}
       {contenido}
@@ -1280,12 +1280,12 @@ def cuerpo_pagina(
   {toc}
 </div>
 
-<dialog class="paleta" id="paleta" aria-label="Buscar en el temario">
+<dialog class="paleta ui-dialog" id="paleta" aria-label="Buscar en el temario">
   <div class="paleta-caja">
-    <input type="search" id="paleta-campo" placeholder="Busca una unidad, un apunte o una actividad" autocomplete="off" spellcheck="false">
+    <input type="search" id="paleta-campo" class="ui-input" placeholder="Busca una unidad, un apunte o una actividad" autocomplete="off" spellcheck="false">
     <p class="paleta-ayuda"><kbd>↑</kbd><kbd>↓</kbd> para moverte · <kbd>Enter</kbd> para abrir · <kbd>Esc</kbd> para cerrar</p>
     <ul class="paleta-resultados" id="paleta-resultados"></ul>
-    <p class="paleta-vacio" id="paleta-vacio" hidden></p>
+    <p class="paleta-vacio ui-empty" id="paleta-vacio" hidden></p>
   </div>
 </dialog>"""
 
@@ -1728,7 +1728,8 @@ def bloque_paso(anterior: Nodo | None, siguiente: Nodo | None, pagina: str) -> s
     for nodo, clase, rotulo in ((anterior, "anterior", "Anterior"), (siguiente, "siguiente", "Siguiente")):
         if nodo and nodo.url:
             piezas.append(
-                f'<a class="paso-{clase}" href="{relativo(nodo.url, pagina)}">'
+                f'<a class="paso-{clase} ui-card ui-card-interactive" '
+                f'href="{relativo(nodo.url, pagina)}">'
                 f'<span>{rotulo}</span><strong>{html.escape(nodo.titulo)}</strong></a>'
             )
     if not piezas:
@@ -1777,7 +1778,7 @@ def tarjeta_modulo(modulo: Modulo, pagina: str) -> str:
         else ""
     )
     return (
-        f'<a class="tarjeta tarjeta-modulo" href="{url}" '
+        f'<a class="tarjeta tarjeta-modulo ui-card ui-card-interactive" href="{url}" '
         f'data-modulo="{html.escape(clave_datos)}" '
         f'data-categoria="{html.escape(modulo.categoria)}">'
         f'<span class="tarjeta-cabecera">{icono}{etiqueta}{categoria}</span>'
@@ -1936,11 +1937,14 @@ def construir_fuente(
         if siguiente and raiz_modulo(ruta_de(siguiente)) != actual:
             siguiente = None
 
-        chips = "".join(f'<span class="chip">{html.escape(c)}</span>' for c in etiquetas(ruta))
+        chips = "".join(
+            f'<span class="chip ui-badge">{html.escape(c)}</span>' for c in etiquetas(ruta)
+        )
         marcar = ""
         if pagina_de_modulo(pagina):
             marcar = (
-                f'<button class="boton-leido" data-leido="{pagina}" aria-pressed="false">'
+                f'<button class="boton-leido button button-quiet" '
+                f'data-leido="{pagina}" aria-pressed="false">'
                 f'<span class="marca-leido" aria-hidden="true"></span>Marcar como leído</button>'
             )
         cabecera = (
@@ -2114,7 +2118,10 @@ def construir_portada(
     for nombre in ("identidad.css", "marca-tile.svg", "menu.js"):
         shutil.copy2(SITIO / "_identidad" / nombre, SALIDA / "_identidad" / nombre)
 
-    filtros = ['<button type="button" data-categoria="todas" aria-pressed="true">Todo</button>']
+    filtros = [
+        '<button class="button button-quiet" type="button" data-categoria="todas" '
+        'aria-pressed="true">Todo</button>'
+    ]
     for categoria in sorted(
         categorias,
         key=lambda c: (
@@ -2133,7 +2140,8 @@ def construir_portada(
                 f'<img class="icono-filtro" src="_sitio/iconos/{glifo}.svg" alt="">'
             )
         filtros.append(
-            f'<button type="button" data-categoria="{html.escape(categoria)}" '
+            f'<button class="button button-quiet" type="button" '
+            f'data-categoria="{html.escape(categoria)}" '
             f'aria-pressed="false">{icono_filtro}{html.escape(categoria)}</button>'
         )
     lateral = (
@@ -2164,8 +2172,8 @@ def construir_portada(
     <p class="hero-role">Apuntes y práctica de sistemas, desarrollo y seguridad.</p>
     <p class="entradilla">Material propio, ordenado por materias, para estudiar y consultar.</p>
     <div class="portada-acciones">
-      <button class="boton-principal" data-abrir-busqueda>Buscar en el contenido <kbd>Ctrl</kbd><kbd>K</kbd></button>
-      <a class="boton-secundario" data-continuar href="index.html">Seguir donde lo dejé</a>
+      <button class="boton-principal button button-light" data-abrir-busqueda>Buscar en el contenido <kbd>Ctrl</kbd><kbd>K</kbd></button>
+      <a class="boton-secundario button button-quiet" data-continuar href="index.html">Seguir donde lo dejé</a>
     </div>
     <div class="portada-progreso">
       <span class="barra barra-ancha"><span class="barra-relleno" data-progreso="total"></span></span>
