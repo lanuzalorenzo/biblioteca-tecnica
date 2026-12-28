@@ -1,6 +1,6 @@
 # Introducción práctica a Python orientada a la seguridad
 
-Preparar un script de Python se parece a montar una caja de herramientas para una obra pequeña: puedo llevar el martillo de casa, pero si mezclo llaves de distintos juegos y no sé qué tornillo aprieta cada una, pierdo más tiempo buscando que trabajando. Python es cómodo porque trae muchas piezas, y precisamente por eso conviene ordenarlas antes de usarlas.
+Preparar un script de Python se parece a montar una caja de herramientas para una obra pequeña: puedo llevar el martillo de casa, pero si mezclo llaves de distintos conjuntos y no sé qué tornillo aprieta cada una, pierdo más tiempo buscando que trabajando. Python es cómodo porque trae muchas piezas, y precisamente por eso conviene ordenarlas antes de usarlas.
 
 Lo uso para automatizar comprobaciones que haría a mano: leer cabeceras, recorrer una lista de hosts propios, comparar configuraciones o transformar una salida. Aquí recojo lo mínimo para escribir ese tipo de script sin romper la instalación del sistema y sin confundir una comprobación con una auditoría.
 
