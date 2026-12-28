@@ -28,6 +28,8 @@ El esqueleto de página —documento, cabecera, pie y navegación— sale de la 
 
 El diseño de interfaz parte de esa identidad de marca: toda pantalla nueva o cambio de layout se especifica por escrito antes de programar y se revisa sobre captura o medición real a 320, 375, 768, 1024 y 1440 px. La lectura del CSS no aprueba un layout; sin medición el cambio queda **Parcial**.
 
+El rediseño con la capa de identidad 2.3.0 está **Validado en local** el 28 de diciembre de 2026: el visor consume sus tokens y componentes `ui-*`, pasa `python3 scripts/verificar.py` y se midió en Chromium a 320, 375, 768, 1024 y 1440 px en portada, módulo y apunte (15 comprobaciones sin desbordamiento ni textos menores de 11 px), más el buscador abierto a 320 y 1440 px.
+
 ## Contenido
 
 - Cada módulo vive en `contenido/<modulo>/` con su `README.md` y sus notas. Hoy hay módulos de sistemas, redes, datos, desarrollo, seguridad, empleo y Azure, con Git, Angular, ASP.NET, .NET MAUI, contenedores y testing; las prácticas y el material de curso sin adaptar quedan fuera.

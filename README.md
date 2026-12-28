@@ -42,13 +42,13 @@ python3 scripts/visor.py serve --vigilar --abrir
 | `config/fuentes.toml` | Fuente única, presentación y categorías |
 | `scripts/visor.py` | Build, servidor, vigilancia y composición del contenido |
 | `scripts/verificar.py` | Verificación de módulos, búsqueda, enlaces y `dist/` |
-| `sitio/estilo.css` | Distribución del visor: marco fluido, lateral y TOC sticky, contenido |
+| `sitio/estilo.css` | Estilos propios del visor sobre la capa de identidad: reparto, lateral, documento, índice y portada |
 | `sitio/app.js` | Progreso, búsqueda, filtros y navegación |
 | `identidad.version` | Versión `X.Y.Z` del paquete de identidad de `core` que se descarga |
 | `sitio/iconos/` | Iconos de categorías y módulos |
 | `dist/` | Salida generada; ignorada por Git |
 
-`dist/index.html` es la portada del contenido. Cada módulo vive en `dist/<modulo>/` y comparte el lateral, la búsqueda, los filtros y los recursos de `dist/_sitio/`. La cabecera y el pie se toman de la capa de identidad de [`core`](https://github.com/lanuzalorenzo/core/tree/main/identidad), descargada en `_identidad/` con la versión de `identidad.version`; `sitio/plantilla.html` solo aporta el layout (lateral, documento e índice), y el visor añade `estilo.css` y `app.js` desde `dist/_sitio/`.
+`dist/index.html` es la portada del contenido. Cada módulo vive en `dist/<modulo>/` y comparte el lateral, la búsqueda, los filtros y los recursos de `dist/_sitio/`. La cabecera, el pie y la plantilla se toman de la capa de identidad de [`core`](https://github.com/lanuzalorenzo/core/tree/main/identidad), descargada en `_identidad/` con la versión de `identidad.version`; `scripts/visor.py` compone el reparto propio (lateral, documento e índice), y el visor añade `estilo.css` y `app.js` desde `dist/_sitio/`.
 
 ## Publicación
 
