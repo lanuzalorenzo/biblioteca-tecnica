@@ -58,12 +58,12 @@ bash scripts/identidad.sh
 python3 scripts/verificar.py
 ```
 
-`identidad.sh` descarga la capa fijada en `identidad.version` y comprueba sus huellas; sin ella no hay `shell.py` para construir. `verificar.py` exige un mínimo de 34 módulos y 238 apuntes, que la búsqueda encuentre un apunte, que `dist/` sea reproducible, que los enlaces internos resuelvan y que `dist/` no esté versionado. El mínimo es del total: añadir módulos no obliga a tocar la configuración, y el desglose por grupo no lo comprueba el script. El CI añade Gitleaks sobre el historial completo y `check-links` sobre el repositorio —sin `sitio/`, que no tiene HTML publicado— y sobre `dist/`. Si falla un conteo, no cambies el número: revisa el contenido.
+`identidad.sh` descarga la capa fijada en `identidad.version` y comprueba sus huellas; sin ella no hay `shell.py` para construir. `verificar.py` exige un mínimo de 34 módulos y 238 apuntes, que la búsqueda encuentre un apunte, que `dist/` sea reproducible, que los enlaces internos resuelvan y que `dist/` no esté versionado. El mínimo es del total: añadir módulos no obliga a tocar la configuración, y el desglose por grupo no lo comprueba el script. El CI añade Gitleaks sobre el historial completo, `check-links` sobre el repositorio —sin `sitio/`, que no tiene HTML publicado— y sobre `dist/`, y `check-docs` sobre la cabecera y los estados de la documentación. Si falla un conteo, no cambies el número: revisa el contenido.
 
 ## Publicación
 
 - **Sin rutas locales ni repos privados:** no se añaden rutas locales del equipo (prefijos de directorio personal o `~`) ni menciones o enlaces a repositorios privados en archivos nuevos, modificados o commits nuevos; en documentos, scripts y evidencias se usan rutas relativas al clon o variables. El historial completo se revisa antes de abrir o publicar un cambio y la exposición histórica se documenta sin reescribir para ocultar errores.
-- El sitio se sirve con GitHub Pages desde `.github/workflows/sitio.yml`, que llama al workflow reutilizable `sitio-estatico.yml` de `core`: build en CI y artefacto de `dist/`.
+- El sitio se sirve con GitHub Pages desde `.github/workflows/sitio.yml`, que llama al workflow reutilizable `sitio-estatico.yml` de `core`: build en CI, comprobación de la documentación con `check-docs` y artefacto de `dist/`.
 - GitHub Pages fija las cabeceras de respuesta, incluida `Server`; no se presenta como control propio.
 - Todo cambio entra por rama y pull request, con `main` protegida y los checks obligatorios.
 - La línea base: permisos mínimos en cada workflow, Gitleaks sobre el historial completo, Dependabot para GitHub Actions con auto-merge de parche y minor cuando los checks pasen, y política de eventos para `pull_request_target` si un workflow lo usa.
